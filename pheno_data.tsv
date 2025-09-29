@@ -1,0 +1,226 @@
+"ID"	"Pathology"	"Gender"	"D.O.B."	"age_onset"	"cn1a"
+"MDP357W"	"Control"	"female"	"Wed Sep 01 00:00:00 AWST 1993"	NA	NA
+"MDP356V"	"Control"	"female"	"Tue Apr 01 00:00:00 AWST 1958"	NA	NA
+"MDP355U"	"Control"	"female"	"Mon Feb 01 00:00:00 AWST 1954"	NA	NA
+"MDP354T"	"Control"	"female"	"Tue Aug 01 00:00:00 AWST 2000"	NA	NA
+"MDP353S"	"Control"	"female"	"Sun May 01 00:00:00 AWST 1977"	NA	NA
+"MDP352R"	"Control"	"male"	"Thu Jul 01 00:00:00 AWST 1971"	NA	NA
+"MDP351Q"	"Control"	"female"	"Sun Feb 01 00:00:00 AWST 1981"	NA	NA
+"MDP350P"	"Control"	"male"	"Fri Mar 01 00:00:00 AWST 1957"	NA	NA
+"MDP349N"	"Control"	"female"	"Thu Feb 01 00:00:00 AWST 1962"	NA	NA
+"MDP348M"	"Control"	"female"	"Sun Mar 01 00:00:00 AWST 1981"	NA	NA
+"MDP347L"	"Control"	"male"	"Fri Apr 01 00:00:00 AWST 1977"	NA	NA
+"MDP346K"	"Control"	"female"	"Sat Aug 01 00:00:00 AWST 1970"	NA	NA
+"MDP345J"	"Control"	"male"	"Sat Feb 01 00:00:00 AWDT 1975"	NA	NA
+"MDP344H"	"Control"	"female"	"Tue Apr 01 00:00:00 AWST 1980"	NA	NA
+"MDP343G"	"Control"	"male"	"Wed Aug 01 00:00:00 AWST 1990"	NA	NA
+"MDP342F"	"Control"	"male"	"Sun Jul 01 00:00:00 AWST 1984"	NA	NA
+"MDP341E"	"Control"	"male"	"Tue Aug 01 00:00:00 AWST 1989"	NA	NA
+"MDP340D"	"Control"	"male"	"Tue Sep 01 00:00:00 AWST 1992"	NA	NA
+"MDP339C"	"Control"	"female"	"Tue Feb 01 00:00:00 AWST 1994"	NA	NA
+"MDP338B"	"Control"	"female"	"Thu Apr 01 00:00:00 AWST 1982"	NA	NA
+"MDP337A"	"Control"	"male"	"Tue Jul 01 00:00:00 AWST 1997"	NA	NA
+"MDP335Y"	"Control"	"female"	"Fri Sep 01 00:00:00 AWST 1972"	NA	NA
+"MDP334X"	"Control"	"male"	"Wed Jul 01 00:00:00 AWST 1987"	NA	NA
+"MDP333W"	"Control"	"female"	"Mon Aug 01 00:00:00 AWST 1988"	NA	NA
+"MDP331U"	"Control"	"female"	"Thu Aug 01 00:00:00 AWST 2002"	NA	NA
+"MDP330T"	"Control"	"male"	"Sat Dec 01 00:00:00 AWST 1973"	NA	NA
+"MDP324M"	"Control"	"female"	"Tue Feb 01 00:00:00 AWST 1949"	NA	NA
+"MDP322K"	"IBM"	"female"	"Sun Mar 01 00:00:00 AWST 1953"	65	"positive"
+"MDP321J"	"IBM"	"female"	"Sun Jul 01 00:00:00 AWST 1951"	68	"negative"
+"MDP320H"	"Control"	"female"	"Mon Jun 01 00:00:00 AWST 1953"	NA	NA
+"MDP319G"	"Control"	"female"	"Sun May 01 00:00:00 AWST 1960"	NA	NA
+"MDP318F"	"IBM"	"male"	"Thu Aug 01 00:00:00 AWST 1946"	71	"positive"
+"MDP317E"	"Control"	"male"	"Fri May 01 00:00:00 AWST 1942"	NA	NA
+"MDP316D"	"Control"	"female"	"Sun Feb 01 00:00:00 AWST 1953"	NA	NA
+"MDP315C"	"Control"	"male"	"Wed Feb 01 00:00:00 AWST 1950"	NA	NA
+"MDP314B"	"Control"	"female"	"Fri Jan 11 00:00:00 AWST 1946"	NA	NA
+"MDP313A"	"Control"	"female"	"Mon Dec 01 00:00:00 AWST 1952"	NA	NA
+"MDP312Z"	"IBM"	"male"	"Tue Jun 01 00:00:00 AWST 1948"	68	"negative"
+"MDP311Y"	"Control"	"female"	"Fri Sep 01 00:00:00 AWST 1950"	NA	NA
+"MDP310X"	"IBM"	"male"	"Fri Apr 01 00:00:00 AWST 1960"	59	"negative"
+"MDP309W"	"Control"	"female"	"Fri Jul 01 00:00:00 AWST 1960"	NA	"negative"
+"MDP308V"	"IBM"	"female"	"Fri Nov 01 00:00:00 AWST 1963"	56	"negative"
+"MDP307U"	"Control"	"male"	"Fri Jul 01 00:00:00 AWST 1966"	NA	NA
+"MDP293E"	"Control"	"male"	"Fri Jul 01 00:00:00 AWST 1966"	NA	NA
+"MDP286X"	"Control"	"female"	"Thu May 20 00:00:00 AWST 2021"	NA	"negative"
+"MDP284V"	"Control"	"male"	"Tue Nov 01 00:00:00 AWST 1955"	NA	"negative"
+"MDP282T"	"Control"	"male"	"Wed Feb 01 00:00:00 AWST 1956"	NA	"negative"
+"MDP281S"	"IBM"	"female"	"Wed Feb 16 00:00:00 AWST 1949"	61	"positive"
+"MDP279Q"	"Control"	"female"	"Thu Jul 01 00:00:00 AWST 1971"	NA	"positive"
+"MDP278P"	"Control"	"male"	"Tue Apr 01 00:00:00 AWST 1958"	NA	"negative"
+"MDP277N"	"Control"	"female"	"Sat Nov 01 00:00:00 AWST 1952"	NA	"negative"
+"MDP276M"	"Control"	"female"	"Tue Aug 01 00:00:00 AWST 1967"	NA	NA
+"MDP275L"	"Control"	"female"	"Thu Feb 01 00:00:00 AWST 1973"	NA	NA
+"MDP274K"	"Control"	"female"	"Tue Jun 01 00:00:00 AWST 1948"	NA	NA
+"MDP273J"	"Control"	"male"	"Mon Apr 01 00:00:00 AWST 1946"	NA	"negative"
+"MDP272H"	"Control"	"male"	"Sun Mar 01 00:00:00 AWDT 1942"	NA	NA
+"MDP270F"	"Control"	"female"	"Sun Oct 01 00:00:00 AWST 1961"	NA	"negative"
+"MDP269E"	"Control"	"male"	"Thu Jun 10 00:00:00 AWST 1954"	NA	"negative"
+"MDP268D"	"Control"	"female"	"Tue Jan 01 00:00:00 AWST 1963"	NA	"negative"
+"MDP266B"	"Control"	"female"	"Sun Feb 01 00:00:00 AWDT 1942"	NA	NA
+"MDP265A"	"Control"	"male"	"Sat Jan 01 00:00:00 AWST 1944"	NA	NA
+"MDP264Z"	"Control"	"male"	"Fri Sep 01 00:00:00 AWST 1972"	NA	"negative"
+"MDP263Y"	"Control"	"male"	"Tue Jul 01 00:00:00 AWST 1941"	NA	"negative"
+"MDP262X"	"Control"	"female"	"Sun Apr 01 00:00:00 AWST 1962"	NA	NA
+"MDP261W"	"Control"	"male"	"Fri Dec 01 00:00:00 AWST 1950"	NA	NA
+"MDP260V"	"Control"	"female"	"Fri May 01 00:00:00 AWST 1953"	NA	"negative"
+"MDP259U"	"IBM"	"female"	"Sat Dec 01 00:00:00 AWST 1951"	69	"negative"
+"MDP258T"	"IBM"	"female"	"Wed Dec 01 00:00:00 AWST 1948"	69	"negative"
+"MDP257S"	"Control"	"female"	"Sun Jun 01 00:00:00 AWST 1941"	NA	NA
+"MDP254P"	"Control"	"female"	"Sun Mar 01 00:00:00 AWST 1959"	NA	"negative"
+"MDP252M"	"Control"	"male"	"Sat Dec 11 00:00:00 AWST 1954"	NA	"negative"
+"MDP251L"	"IBM"	"female"	"Tue Jan 01 00:00:00 AWST 1952"	52	"negative"
+"MDP250K"	"Control"	"female"	""	NA	"negative"
+"MDP247G"	"IBM"	"female"	"Mon Sep 01 00:00:00 AWST 1941"	73	"negative"
+"MDP246F"	"IBM"	"female"	"Sun Jun 01 00:00:00 AWST 1941"	NA	"negative"
+"MDP245E"	"Control"	"female"	"Sun Feb 12 00:00:00 AWST 1978"	NA	"negative"
+"MDP226K"	"IBM"	"male"	"Mon Jun 01 00:00:00 AWST 1964"	54	"negative"
+"MDP176H"	"Control"	"female"	"Tue Nov 01 00:00:00 AWST 1960"	NA	NA
+"MDP155L"	"IBM"	"male"	"Thu Jan 01 00:00:00 AWST 1948"	71	"positive"
+"MDP154K"	"IBM"	"male"	"Sat Jul 01 00:00:00 AWST 1939"	NA	"negative"
+"MDP153J"	"Control"	"male"	"Mon Oct 01 00:00:00 AWST 1951"	NA	"negative"
+"MDP152H"	"IBM"	"male"	"Fri Jun 01 00:00:00 AWST 1945"	74	"negative"
+"MDP151G"	"IBM"	"male"	""	48	"positive"
+"MDP150F"	"IBM"	"female"	""	67	"positive"
+"MDP149E"	"IBM"	"male"	"Sat Sep 01 00:00:00 AWST 1945"	56	"positive"
+"MDP146B"	"IBM"	"female"	""	NA	NA
+"MDP145A"	"IBM"	"male"	""	64	"positive"
+"MDP144Z"	"IBM"	"female"	""	60	"positive"
+"MDP143Y"	"IBM"	"male"	""	66	NA
+"MDP137S"	"IBM"	"male"	""	76	"negative"
+"MDP136R"	"IBM"	"male"	""	69	"negative"
+"MDP135Q"	"IBM"	"male"	""	53	"negative"
+"MDP134P"	"IBM"	"male"	""	60	"negative"
+"MDP133N"	"IBM"	"female"	""	55	"negative"
+"MDP132M"	"IBM"	"female"	""	57	"negative"
+"MDP131L"	"IBM"	"female"	"Mon Feb 01 00:00:00 AWST 1937"	63	"negative"
+"MDP130K"	"IBM"	"female"	""	60	"negative"
+"MDP128H"	"IBM"	"female"	""	82	"negative"
+"MDP127G"	"IBM"	"male"	""	52	"negative"
+"MDP125E"	"IBM"	"female"	""	72	"negative"
+"MDP124D"	"IBM"	"female"	""	40	"negative"
+"MDP118X"	"IBM"	"male"	"Sat Apr 02 00:00:00 AWST 1949"	NA	NA
+"MDP117W"	"IBM"	"male"	"Sun May 13 00:00:00 AWST 1951"	NA	NA
+"MDP116V"	"IBM"	"male"	"Mon Jul 03 00:00:00 AWST 1961"	55	"negative"
+"MDP115U"	"IBM"	"male"	"Mon Jul 17 00:00:00 AWST 1939"	68	"positive"
+"MDP114T"	"IBM"	"female"	"Mon Sep 01 00:00:00 AWST 1947"	68	"negative"
+"MDP113S"	"IBM"	"male"	"Wed Oct 02 00:00:00 AWST 1957"	41	"negative"
+"MDP112R"	"IBM"	"male"	"Fri Apr 15 00:00:00 AWST 1938"	NA	"positive"
+"MDP111Q"	"IBM"	"male"	"Sun May 18 00:00:00 AWST 1941"	58	"negative"
+"MDP110P"	"IBM"	"female"	"Tue Apr 13 00:00:00 AWST 1943"	68	"negative"
+"MDP108M"	"IBM"	"female"	"Mon Apr 01 00:00:00 AWST 1940"	NA	"negative"
+"MDP107L"	"IBM"	"female"	"Mon Dec 19 00:00:00 AWST 1949"	55	"negative"
+"MDP106K"	"IBM"	"female"	"Mon May 13 00:00:00 AWST 1946"	63	NA
+"MDP105J"	"Control"	"male"	"Thu Jan 21 00:00:00 AWST 1954"	NA	NA
+"MDP104H"	"IBM"	"female"	"Sun Dec 12 00:00:00 AWST 1937"	74	"negative"
+"MDP103G"	"IBM"	"female"	"Mon Dec 11 00:00:00 AWST 1933"	76	NA
+"MDP101E"	"IBM"	"female"	"Mon Jan 31 00:00:00 AWST 1938"	75	"negative"
+"MDP100D"	"IBM"	"female"	"Sun Apr 09 00:00:00 AWST 1950"	63	"negative"
+"MDP098B"	"Control"	"female"	"Sun Jan 03 00:00:00 AWDT 1943"	NA	"negative"
+"MDP097A"	"IBM"	"female"	"Sat Dec 07 00:00:00 AWST 1963"	NA	NA
+"MDP096Z"	"Control"	"male"	"Tue May 13 00:00:00 AWST 1947"	NA	NA
+"MDP095Y"	"IBM"	"female"	"Sat Oct 23 00:00:00 AWST 1948"	64	NA
+"MDP094X"	"IBM"	"female"	"Tue Jun 04 00:00:00 AWST 1957"	59	"positive"
+"MDP093W"	"IBM"	"male"	"Wed Jun 04 00:00:00 AWST 1947"	NA	"positive"
+"MDP091U"	"IBM"	"female"	"Wed Jun 21 00:00:00 AWST 1961"	NA	"negative"
+"MDP090T"	"IBM"	"male"	"Mon Oct 08 00:00:00 AWST 1945"	70	NA
+"MDP089S"	"IBM"	"male"	"Mon Aug 17 00:00:00 AWST 1936"	78	"negative"
+"MDP086P"	"Control"	"female"	"Sun Oct 16 00:00:00 AWST 1960"	NA	"negative"
+"MDP085N"	"IBM"	"female"	"Mon Oct 09 00:00:00 AWST 1939"	NA	NA
+"MDP083L"	"IBM"	"male"	"Thu Nov 30 00:00:00 AWST 1972"	31	"positive"
+"MDP081J"	"Control"	"female"	"Thu May 17 00:00:00 AWST 1956"	NA	"negative"
+"MDP079G"	"IBM"	"female"	"Tue Mar 28 00:00:00 AWST 1933"	76	"negative"
+"MDP078F"	"IBM"	"female"	"Tue Sep 26 00:00:00 AWST 1944"	61	NA
+"MDP077E"	"IBM"	"female"	"Sun Sep 08 00:00:00 AWST 1946"	68	"negative"
+"MDP075C"	"IBM"	"male"	"Mon May 01 00:00:00 AWST 1950"	66	NA
+"MDP074B"	"IBM"	"male"	"Fri Nov 26 00:00:00 AWST 1943"	71	"negative"
+"MDP072Z"	"Control"	"female"	"Tue Apr 01 00:00:00 AWST 1941"	NA	NA
+"MDP071Y"	"Control"	"female"	"Fri Nov 01 00:00:00 AWST 1963"	NA	NA
+"MDP070X"	"IBM"	"male"	"Sat Oct 17 00:00:00 AWST 1953"	66	NA
+"MDP069W"	"Control"	"female"	"Mon Apr 01 00:00:00 AWST 1940"	NA	NA
+"MDP068V"	"IBM"	"female"	"Sun May 01 00:00:00 AWST 1949"	69	"negative"
+"MDP067U"	"Control"	"female"	"Mon Apr 24 00:00:00 AWST 1944"	NA	"negative"
+"MDP066T"	"Control"	"female"	"Tue Jul 01 00:00:00 AWST 1947"	NA	"negative"
+"MDP065S"	"IBM"	"female"	"Tue Oct 30 00:00:00 AWST 1945"	62	NA
+"MDP064R"	"Control"	"male"	"Sun Jan 01 00:00:00 AWST 1933"	NA	"negative"
+"MDP063Q"	"IBM"	"female"	"Sat Aug 22 00:00:00 AWST 1936"	70	"negative"
+"MDP062P"	"Control"	"male"	"Fri Dec 18 00:00:00 AWST 1959"	NA	"negative"
+"MDP061N"	"Control"	"male"	"Mon May 02 00:00:00 AWST 1960"	NA	NA
+"MDP060M"	"IBM"	"male"	"Thu Sep 10 00:00:00 AWST 1942"	72	"negative"
+"MDP057J"	"Control"	"female"	"Wed Oct 01 00:00:00 AWST 1947"	NA	NA
+"MDP056H"	"IBM"	"male"	"Tue Oct 01 00:00:00 AWST 1946"	70	NA
+"MDP055G"	"IBM"	"female"	"Tue Oct 01 00:00:00 AWST 1946"	62	"positive"
+"MDP054F"	"Control"	"female"	"Sat Apr 01 00:00:00 AWST 1961"	NA	"negative"
+"MDP053E"	"Control"	"female"	"Wed Nov 24 00:00:00 AWST 1965"	NA	NA
+"MDP052D"	"IBM"	"male"	"Fri Oct 28 00:00:00 AWST 1938"	70	"positive"
+"MDP051C"	"IBM"	"male"	"Mon Jun 29 00:00:00 AWST 1931"	86	"negative"
+"MDP050B"	"IBM"	"male"	"Sun Jan 03 00:00:00 AWST 1926"	91	"positive"
+"MDP049A"	"IBM"	"female"	"Sun Jun 08 00:00:00 AWST 1958"	56	"negative"
+"MDP047Y"	"IBM"	"male"	"Sun Aug 01 00:00:00 AWST 1943"	71	"negative"
+"MDP046X"	"IBM"	"male"	"Tue Nov 10 00:00:00 AWST 1936"	NA	"positive"
+"MDP045W"	"IBM"	"male"	"Wed Jul 14 00:00:00 AWST 1943"	73	"positive"
+"MDP044V"	"IBM"	"male"	"Tue Aug 08 00:00:00 AWST 1939"	NA	"negative"
+"MDP043U"	"IBM"	"female"	"Fri Aug 06 00:00:00 AWST 1954"	59	"negative"
+"MDP042T"	"Control"	"female"	"Thu Jun 01 00:00:00 AWST 1950"	NA	NA
+"MDP041S"	"IBM"	"female"	"Wed Dec 01 00:00:00 AWST 1943"	65	"negative"
+"MDP040R"	"IBM"	"female"	"Tue Dec 09 00:00:00 AWST 1941"	76	"negative"
+"MDP039Q"	"Control"	"female"	"Wed Feb 01 00:00:00 AWST 1950"	NA	NA
+"MDP038P"	"Control"	"male"	"Fri Oct 07 00:00:00 AWST 1960"	NA	NA
+"MDP037N"	"IBM"	"female"	"Wed May 17 00:00:00 AWST 1950"	51	"negative"
+"MDP036M"	"Control"	"female"	"Tue Aug 10 00:00:00 AWST 1943"	NA	"negative"
+"MDP035L"	"IBM"	"male"	"Wed Dec 03 00:00:00 AWST 1969"	47	"positive"
+"MDP034K"	"IBM"	"male"	"Wed Feb 20 00:00:00 AWST 1952"	NA	"positive"
+"MDP033J"	"IBM"	"male"	"Sat Aug 12 00:00:00 AWST 1944"	70	NA
+"MDP032H"	"IBM"	"male"	"Fri Jun 15 00:00:00 AWST 1951"	62	"negative"
+"MDP031G"	"IBM"	"male"	"Sat May 10 00:00:00 AWST 1952"	54	"positive"
+"MDP030F"	"IBM"	"female"	"Mon Oct 29 00:00:00 AWST 1951"	59	"negative"
+"MDP028D"	"IBM"	"male"	"Fri Nov 01 00:00:00 AWST 1957"	NA	"positive"
+"MDP027C"	"IBM"	"female"	"Fri Aug 01 00:00:00 AWST 1947"	55	"negative"
+"MDP026B"	"Control"	"female"	"Fri Jan 28 00:00:00 AWST 1972"	NA	"negative"
+"MDP024Z"	"IBM"	"female"	"Tue Jan 01 00:00:00 AWST 1957"	46	"negative"
+"MDP022X"	"IBM"	"male"	"Sat Jul 05 00:00:00 AWST 1947"	48	"negative"
+"MDP021W"	"IBM"	"male"	"Sun Sep 01 00:00:00 AWST 1946"	NA	"negative"
+"MDP020V"	"Control"	"female"	"Sun Dec 01 00:00:00 AWST 1957"	NA	NA
+"MDP019U"	"Control"	"female"	"Mon Aug 01 00:00:00 AWST 1955"	NA	"negative"
+"MDP018T"	"IBM"	"male"	""	NA	"negative"
+"MDP017S"	"IBM"	"male"	"Wed Jun 01 00:00:00 AWST 1949"	NA	"negative"
+"MDP016R"	"IBM"	"male"	"Sat Feb 08 00:00:00 AWST 1936"	56	"negative"
+"MDP015Q"	"IBM"	"male"	"Thu May 01 00:00:00 AWST 1941"	72	NA
+"MDP014P"	"IBM"	"male"	"Thu Apr 01 00:00:00 AWST 1948"	71	"negative"
+"MDP013N"	"IBM"	"female"	"Tue Apr 01 00:00:00 AWST 1947"	64	"positive"
+"MDP012M"	"IBM"	"male"	"Wed Apr 13 00:00:00 AWST 1938"	76	"negative"
+"MDP011L"	"IBM"	"female"	"Mon Apr 24 00:00:00 AWST 1967"	46	NA
+"MDP010K"	"IBM"	"male"	"Sun Sep 02 00:00:00 AWST 1934"	NA	"negative"
+"MDP008H"	"Control"	"female"	"Wed Jul 22 00:00:00 AWST 1942"	NA	"negative"
+"MDP007G"	"IBM"	"male"	"Wed Jun 01 00:00:00 AWST 1955"	59	"negative"
+"MDP006F"	"IBM"	"female"	"Tue Nov 29 00:00:00 AWST 1949"	66	NA
+"MDP005E"	"Control"	"female"	"Thu Oct 01 00:00:00 AWST 1953"	NA	NA
+"MDP004D"	"IBM"	"male"	"Sat Apr 07 00:00:00 AWST 1945"	71	"negative"
+"MDP003C"	"IBM"	"male"	"Thu Jul 17 00:00:00 AWST 1958"	42	"positive"
+"MDP002B"	"IBM"	"male"	"Mon May 14 00:00:00 AWST 1923"	83	"negative"
+"MDP001A"	"IBM"	"male"	"Thu Jan 13 00:00:00 AWST 1949"	66	"positive"
+"MDP126F"	"IBM"	"male"	""	58	NA
+"MDP139U"	"IBM"	"male"	"Tue Jan 01 00:00:00 AWST 1918"	77	NA
+"MDP099C"	"Control"	"male"	"Wed Apr 05 00:00:00 AWST 1989"	NA	NA
+"MDP092V"	"Control"	"female"	"Wed Apr 04 00:00:00 AWST 1956"	NA	NA
+"MDP109N"	"Control"	"male"	"Wed Oct 02 00:00:00 AWST 1957"	NA	NA
+"MDP088R"	"Control"	"female"	"Tue Mar 15 00:00:00 AWST 1949"	NA	NA
+"MDP102F"	"Control"	"female"	"Thu Jan 15 00:00:00 AWST 1959"	NA	NA
+"MDP299L"	"Control"	"female"	"Thu Jun 01 00:00:00 AWST 1967"	NA	NA
+"MDP048Z"	"Control"	"male"	"Tue Sep 27 00:00:00 AWST 1949"	NA	NA
+"MDP304R"	"Control"	"male"	"Fri May 01 00:00:00 AWST 1964"	NA	NA
+"MDP082K"	"Control"	"male"	"Thu Jul 01 00:00:00 AWST 1954"	NA	NA
+"MDP080H"	"Control"	"female"	"Tue Mar 22 00:00:00 AWST 1932"	NA	NA
+"MDP301N"	"Control"	"female"	"Mon May 01 00:00:00 AWST 1944"	NA	NA
+"MDP148D"	"IBM"	"male"	""	54	NA
+"MDP058K"	"Control"	"male"	"Wed Mar 20 00:00:00 AWST 1946"	NA	NA
+"MDP302P"	"Control"	"male"	"Tue Dec 01 00:00:00 AWST 1970"	NA	NA
+"MDP306T"	"Control"	"male"	"Fri Jan 01 00:00:00 AWDT 1943"	NA	NA
+"MDP297J"	"Control"	"male"	"Sun Sep 01 00:00:00 AWST 1957"	NA	NA
+"MDP295G"	"Control"	"female"	"Fri May 01 00:00:00 AWST 1964"	NA	NA
+"MDP303Q"	"Control"	"male"	"Thu May 01 00:00:00 AWST 1941"	NA	NA
+"MDP300M"	"Control"	"male"	"Sun Dec 01 00:00:00 AWST 1946"	NA	NA
+"MDP305S"	"Control"	"male"	"Thu Feb 01 00:00:00 AWST 1951"	NA	NA
+"MDP296H"	"Control"	"female"	"Wed Feb 01 00:00:00 AWST 1950"	NA	NA
+"MDP298K"	"Control"	"male"	"Sat Nov 01 00:00:00 AWST 1947"	NA	NA

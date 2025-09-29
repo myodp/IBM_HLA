@@ -1,0 +1,559 @@
+---
+title: "HLA-associated genetic risk in Inclusion Body Myositis and anti-cN1A antibody development"
+author: "<center> Nataliya Slater <center><br>"
+date: "<center> _`r Sys.Date()`_ <center>"
+output:
+  pdf_document:
+    fig_caption: yes
+    toc: yes
+  html_document:
+    code_folding: hide
+    df_print: paged
+    theme: yeti
+    highlight: tango
+    toc: yes
+    toc_float:
+      collapsed: false
+      smooth_scroll: false
+    number_sections: true
+---
+
+```{r Loading_packages}
+
+packages <- c(
+  "tidyverse", "reshape2", "psych", "pastecs", "FSA", 
+  "qqplotr", "DescTools", "stringi", "grDevices", 
+  "ggstatsplot", "AICcmodavg"
+)
+
+for (pkg in packages) {
+  if (!requireNamespace(pkg, quietly = TRUE)) {
+    install.packages(pkg, dependencies = TRUE)
+  }
+  library(pkg, character.only = TRUE)
+}
+
+
+add_suffix <- function(x) {
+  if (startsWith(x, "A") || startsWith(x, "B") || startsWith(x, "C") || startsWith(x, "DP") || startsWith(x, "DQA")) {
+    return(paste0(x, "G"))
+  } else if (startsWith(x, "DR") || startsWith(x, "DQB")) {
+    return(paste0(x, "i"))
+  } else {
+    return(x)
+  }
+} 
+
+```
+
+```{r load_MIDAS}
+install.packages("devtools")
+library(devtools)
+
+devtools::install_github("Genentech/MiDAS")
+
+library(midasHLA)
+
+
+```
+
+```{r load_data}
+
+df <-  read.csv("clean_input_data_git.csv", row.names = NULL) 
+
+dir.create("output_files", showWarnings = FALSE)
+
+dir.create("figures", showWarnings = FALSE)
+
+
+
+```
+
+
+A total of one hundred and thirteen Caucasian sIBM patients (55% male) and one hundred and twelve ethnically matched controls (41% male) donated biological samples for the study after providing informed consent. The median age of sIBM patients was 76 [50-100], and the median age of the control cases was also 76; however, some control cases were younger than patients [20-91]. Participants' ethnicity was self-reported via a selection from a list of categories. To our knowledge, none of the study participants were related by birth. Diagnoses of sIBM were established by the treating neurologist based on clinical and serological findings and confirmed by a muscle biopsy when necessary. 
+
+```{r explore_data}
+
+
+gender_ibm <- df %>%
+  filter(Pathology == "IBM") %>%
+  group_by(Gender) %>%
+  summarise(n = n(), .groups = "drop") %>%
+  mutate(
+    fraction = n / sum(n),
+    percent = round(100 * fraction, 1)   # optional, percentage
+  )
+
+gender_control <- df %>%
+  filter(Pathology != "IBM") %>%
+  group_by(Gender) %>%
+  summarise(n = n(), .groups = "drop") %>%
+  mutate(
+    fraction = n / sum(n),
+    percent = round(100 * fraction, 1)   # optional, percentage
+  )
+
+```
+
+Prepare HLA and phenotype data for MIDAS analysis. 
+
+```{r prepare_data_for_MIDAS}
+
+dat_HLA <- readHlaCalls("HLA.tsv", resolution = 6, na.strings = c("Not typed", "-", "NA"))
+
+dat_pheno <- read.delim("pheno_data.tsv", sep = "\t")
+
+dat_pheno$Pathology <- as.factor(dat_pheno$Pathology)
+
+
+```
+
+
+Run a comparison of allele frequencies between IBM and all controls combined.
+
+```{r compare_frequencies_IBM_vs_controls}
+
+freq_comp <- prepareMiDAS(
+  hla_calls = dat_HLA,
+  colData = dat_pheno,
+  experiment = "hla_alleles"
+)
+
+HLA_model <- glm(Pathology ~ term, data = freq_comp, family = binomial())
+
+#comparing allele frequencies using additive inheritance model, no covariates, and no conditional analysis
+
+HLA_comp_additive <- runMiDAS(
+  object = HLA_model, 
+  experiment = "hla_alleles", 
+  inheritance_model = "additive",
+  conditional = FALSE,
+  correction = "bonferroni", 
+  exponentiate = TRUE #necessary to convert the estimate to OR
+) 
+
+kableResults(HLA_comp_additive)
+
+HLA_comp_additive$allele <- sapply(HLA_comp_additive$allele, add_suffix)
+
+write.csv(HLA_comp_additive, "output_files/IBM_vs_controls_freq.csv")
+
+#conditional analysis of allele frequencies using additive inheritance model, no covariates
+
+HLA_comp_additive_cond <- runMiDAS(
+  object = HLA_model, 
+  experiment = "hla_alleles", 
+  inheritance_model = "additive",
+  conditional = TRUE,
+  correction = "bonferroni", 
+  exponentiate = TRUE #necessary to convert the estimate to OR
+  ) 
+
+kableResults(HLA_comp_additive_cond)
+
+write.csv(HLA_comp_additive_cond, "output_files/IBM_vs_controls_freq_cond.csv")
+
+#comparing allele frequencies using DOMINANT inheritance model, no covariates, and no conditional analysis
+
+HLA_comp_dominant <- runMiDAS(
+  object = HLA_model, 
+  experiment = "hla_alleles", 
+  inheritance_model = "dominant",
+  conditional = FALSE,
+  correction = "bonferroni", 
+  exponentiate = TRUE #necessary to convert the estimate to OR
+)
+
+HLA_comp_dominant$allele <- sapply(HLA_comp_dominant$allele, add_suffix)
+
+write.csv(HLA_comp_dominant, "output_files/IBM_vs_controls_dominant.csv")
+
+#conditional analysis of allele frequencies using dominant inheritance model, no covariates
+
+HLA_comp_dominant_cond <- runMiDAS(
+  object = HLA_model, 
+  experiment = "hla_alleles", 
+  inheritance_model = "dominant",
+  conditional = TRUE,
+  correction = "bonferroni", 
+  exponentiate = TRUE
+) 
+
+HLA_comp_dominant_cond$allele <- sapply(HLA_comp_dominant_cond$allele, add_suffix)
+
+write.csv(HLA_comp_dominant_cond, "output_files/IBM_vs_controls_dominant_cond.csv")
+
+
+```
+
+The Akaike information criterion (AIC) is a metric that is used to compare the fit of several regression models. The AIC is designed to find the model that explains the most variation in the data, while penalizing for models that use an excessive number of parameters. Once you’ve fit several regression models, you can compare the AIC value of each model. The lower the AIC, the better the model fit. 
+
+This chunk compares models with different covariates
+
+```{r models_comparison}
+
+install.packages("AICcmodavg")
+
+library(AICcmodavg)
+
+
+HLA_model1 <- glm(Pathology ~ term, data = freq_comp, family = binomial())
+
+HLA_model2 <- glm(Pathology ~ term + Gender, data = freq_comp, family = binomial())
+
+HLA_model3 <- glm(Pathology ~ term + Gender + age_onset, data = freq_comp, family = binomial())
+
+HLA_model4 <- glm(Pathology ~ term + age_onset, data = freq_comp, family = binomial())
+
+
+models = list(HLA_model1, HLA_model2, HLA_model3, HLA_model4)
+
+mod_names <- c("alleles", "alleles.Gender", "allele.Gender.age_onset", "allele.age_onset")
+
+output <- aictab(cand.set = models, modnames = mod_names)
+
+#Here’s how to interpret the output:
+
+    #K: The number of parameters in the model.
+    #AICc: The AIC value of the model. The lowercase ‘c’ indicates that the AIC has been calculated from the AIC corrected for small sample sizes.
+    #Delta_AICc: The difference between the AIC of the best model compared to the current model being compared.
+    #AICcWt: The proportion of the total predictive power that can be found in the model.
+    #Cum.Wt: The cumulative sum of the AIC weights.
+    #LL: The log-likelihood of the model. This tells us how likely the model is, given the data we used.
+
+
+# plot output data
+
+ggplot(output, aes(x = output$Modnames, y = output$AICc)) +
+  geom_col() +
+  labs(title = "AIC Comparison",
+       x = "Models",
+       y = "AIC Value")
+
+#Alleles alone are the best predictor of the Pathology
+
+```
+
+Rothwell identified a single amino acid at position 26 of the  DRB1*03 as associated with IBM. However, another study in SLE, functionally showed that the risk lies within the third allelic hypervariable region (TAHR; residues 65-79). I wanted to see if I can find AA association within my dataset.
+
+```{r computing_amino_acid_position}
+
+HLA_AA <- prepareMiDAS(
+  hla_calls = dat_HLA,
+  colData = dat_pheno,
+  experiment = "hla_aa"
+)
+
+HLA_AA_model <- glm(Pathology ~ term, data = HLA_AA, family = binomial())
+
+#omnibus comparison of amino acid positions within different loci
+
+HLA_AA_omnibus_results <- runMiDAS(
+  HLA_AA_model,
+  experiment = "hla_aa",
+  inheritance_model = "additive",
+  conditional = FALSE,
+  omnibus = TRUE,
+  correction = "bonferroni"
+)
+
+kableResults(HLA_AA_omnibus_results)
+
+write.csv(HLA_AA_omnibus_results, "output_files/IBM vs HC_AA_additive.csv")
+
+HLA_AA_omnibus_results_cond <- runMiDAS(
+  HLA_AA_model,
+  experiment = "hla_aa",
+  inheritance_model = "additive",
+  conditional = TRUE,
+  omnibus = TRUE,
+  correction = "bonferroni"
+)
+
+kableResults(HLA_AA_omnibus_results_cond)
+
+write.csv(HLA_AA_omnibus_results_cond, "output_files/Comp IBM vs HC AA cond.csv")
+
+#which residues are present in DRB1_74?
+
+HLA_AA_DRB1_74 <- runMiDAS(
+  HLA_AA_model,
+  experiment = "hla_aa",
+  inheritance_model = "additive",
+  omnibus_groups_filter = "DRB1_74",
+  exponentiate = TRUE,
+  correction = "bonferroni"
+)
+
+write.csv(HLA_AA_DRB1_74, "output_files/DRB1_74_residues.csv")
+
+#which alleles encode DRB1_74
+
+HLA_AA_DRB1_74_alleles <- getAllelesForAA(HLA_AA,"DRB1_74")
+
+write.csv(HLA_AA_DRB1_74_alleles, "output_files/DRB1_74_HLA_alleles.csv")
+
+
+```
+
+Is DRB1*03:01:01 homozygosity significant? 
+
+```{r DRB103_homozygocity}
+
+DRB1_homo <- df %>% filter(DRB1_1 == "DRB1*03:01:01" & DRB1_2 == "DRB1*03:01:01" )
+
+table(DRB1_homo$Pathology)
+
+x6 <-  matrix(as.numeric(c(4, 113-4, 1, 112-1)), ncol=2, byrow=T)
+fisher.test(x6, alternative="two.sided") 
+
+#NOT SIGNIFICANT 
+
+```
+
+Comparison of HLA alleles based on a-cn1a status.
+
+```{r comparison_frequencies_cn1a}
+
+cn1a <- df %>% filter(!is.na(cn1a))
+
+cn1a_gender <- cn1a %>% 
+  filter(cn1a == "positive") %>% 
+  group_by(Gender) %>%
+  summarise(n = n(), .groups = "drop") %>%
+  mutate(
+    fraction = n / sum(n),
+    percent = round(100 * fraction, 1)   # optional, percentage
+  )
+
+x = matrix(as.numeric(c(19, 27-19, 8, 27-8)), ncol=2, byrow=T)
+
+fisher.test(x, alternative="two.sided") #males are mor likely to be seropositive
+
+cn1a_IBM <- cn1a %>% filter(Pathology == "IBM")
+
+cn1a_IBM$cn1a = as.factor(cn1a_IBM$cn1a)
+
+comp2 <- prepareMiDAS(
+  hla_calls = dat_HLA,
+  colData = cn1a_IBM,
+  experiment = "hla_alleles"
+)
+
+HLA_model2 <- glm(cn1a ~ term, data = comp2, family = binomial())
+
+HLA_cn1a <- runMiDAS(
+  object = HLA_model2, 
+  experiment = "hla_alleles", 
+  inheritance_model = "additive",
+  conditional = FALSE,
+  exponentiate = TRUE,
+  correction = "bonferroni" 
+)
+
+kableResults(HLA_cn1a)
+
+HLA_cn1a$allele <- sapply(HLA_cn1a$allele, add_suffix)
+
+write.csv(HLA_cn1a, "output_files/cn1a_freq_comp.csv")
+
+HLA_cn1a_carriage <- runMiDAS(
+  object = HLA_model2, 
+  experiment = "hla_alleles", 
+  inheritance_model = "dominant",
+  conditional = FALSE,
+  correction = "bonferroni" 
+)
+
+kableResults(HLA_cn1a_carriage)
+
+HLA_cn1a_carriage$allele <- sapply(HLA_cn1a_carriage$allele, add_suffix)
+
+write.csv(HLA_cn1a_carriage, "output_files/cn1a_carriage_comp.csv")
+
+#Due to the predominance of anti-cN1A antibodies in males, in this model, Gender was used as a co-variate
+
+HLA_model3 <- glm(cn1a ~ term + Gender, data = comp2, family = binomial()) 
+
+HLA_cn1a_gender <- runMiDAS(
+  object = HLA_model3, 
+  experiment = "hla_alleles", 
+  inheritance_model = "additive",
+  upper_frequency_cutoff = 0.95,
+  lower_frequency_cutoff = 0.05,
+  conditional = FALSE,
+  exponentiate = TRUE,
+  correction = "bonferroni" 
+)
+
+kableResults(HLA_cn1a_gender)
+
+write.csv(HLA_cn1a_gender, "output_files/cn1a_freq_comp_gender.csv")
+
+HLA_cn1a_gender_carriage <- runMiDAS(
+  object = HLA_model3, 
+  experiment = "hla_alleles", 
+  inheritance_model = "dominant",
+  upper_frequency_cutoff = 0.95,
+  lower_frequency_cutoff = 0.05,
+  conditional = FALSE,
+  exponentiate = TRUE,
+  correction = "bonferroni" 
+)
+
+write.csv(HLA_cn1a_gender_carriage, "output_files/cn1a_carriage_comp_gender.csv")
+
+```
+
+Association of risk haplotype with age at disease onset 
+
+```{r age_onset_haplotype_association}
+
+install.packages("ggstatsplot")
+library(ggstatsplot)
+
+haplo_IBM <- df %>%
+  filter(Pathology == "IBM") %>% 
+  filter(DRB1_1 == "DRB1*03:01:01" | DRB1_2 == "DRB1*03:01:01") %>% 
+  filter(is.na(DRB4_1) & is.na(DRB4_2)) %>% 
+  filter(DQA1_1 != "DQA1*01:02:01" | DQA1_2 != "DQA1*01:02:01")
+
+haplo_IBM$group = "Carrier"
+
+nonhaplo_IBM <- subset(df[df$Pathology == "IBM", ],!(ID%in%haplo_IBM$ID))
+
+nonhaplo_IBM$group = "Non-carrier"
+
+df4 <- rbind(haplo_IBM, nonhaplo_IBM)
+
+d4 <-  ggbetweenstats(df4, y = age.at.onset, x = group, 
+               xlab = "", 
+               ylab = "Age at onset (years)",
+               title = "DRB1*03:01:01/no DRB4*01:01:01/no DQA1*01:02:01",
+               ggtheme = ggplot2::theme_classic(base_size = 14),
+               bf.message = FALSE,
+               proportion.test = FALSE,
+               results.subtitle = TRUE,
+               show.legend = FALSE,
+               legend.title = "",
+               centrality.point.args = list(size = 3, color = "black")
+               
+) + ggplot2::scale_color_grey(start = 0, end = 0.5)
+
+ggsave("figures/age_onset_genotype_association.png", d4, width = 6, height = 4)
+
+
+```
+
+```{r age_onset_allele_associations}
+
+IBM_data <- df %>%
+  filter(Pathology == "IBM")
+
+DRB4_IBM <- IBM_data %>%  
+  filter(is.na(DRB4_1) & is.na(DRB4_2))
+
+DRB4_IBM$group = "Non-carrier"
+
+nonDRB4_IBM <- subset(IBM_data,!(ID%in%DRB4_IBM$ID)) 
+
+nonDRB4_IBM$group = "Carrier"
+
+DRB4_df <- rbind(DRB4_IBM, nonDRB4_IBM)
+
+x1 <- ggbetweenstats(DRB4_df, y = age.at.onset, x = group, 
+               xlab = "", 
+               ylab = "Age at onset (years)",
+               title = "DRB4*01:01:01",
+               ggtheme = ggplot2::theme_classic(base_size = 14),
+               bf.message = FALSE,
+               proportion.test = FALSE,
+               results.subtitle = TRUE,
+               show.legend = FALSE,
+               legend.title = "",
+               centrality.point.args = list(size = 3, color = "black")
+               
+) + ggplot2::scale_color_grey(start = 0, end = 0.5)
+
+DQA1_IBM <- IBM_data %>% filter(DQA1_1 == "DQA1*01:02:01" | DQA1_2 == "DQA1*01:02:01")
+
+DQA1_IBM$group = "Carrier"
+
+nonDQA1_IBM <- subset(IBM_data,!(ID%in%DQA1_IBM$ID)) 
+
+nonDQA1_IBM$group = "Non-carrier"
+
+DQA1_df <- rbind(DQA1_IBM, nonDQA1_IBM)
+
+x2 <- ggbetweenstats(DQA1_df, y = age.at.onset, x = group, 
+               xlab = "", 
+               ylab = "Age at onset (years)",
+               title = "DQA1*01:02:01",
+               ggtheme = ggplot2::theme_classic(base_size = 14),
+               bf.message = FALSE,
+               proportion.test = FALSE,
+               results.subtitle = TRUE,
+               show.legend = FALSE,
+               legend.title = "",
+               centrality.point.args = list(size = 3, color = "black")
+               
+) + ggplot2::scale_color_grey(start = 0, end = 0.5)
+
+DRB1_DRB3_IBM <- IBM_data %>% filter(grepl("^DRB1\\*03", DRB1_1)|grepl("^DRB1\\*03", DRB1_2)) %>% filter(grepl("^DRB1\\*01", DRB1_1)|grepl("^DRB1\\*01", DRB1_2))
+
+DRB1_DRB3_IBM$group = "Carrier"
+
+nonDRB1_DRB3_IBM <- subset(IBM_data, !(ID %in% DRB1_DRB3_IBM$ID))
+
+nonDRB1_DRB3_IBM$group = "Non-carrier"
+
+df3 <- rbind(DRB1_DRB3_IBM, nonDRB1_DRB3_IBM)
+
+x3 <- ggbetweenstats(df3, y = age.at.onset, x = group, 
+               xlab = "", 
+               ylab = "Age at onset (years)",
+               title = "DRB1*03/DRB1*01 heterozygotes",
+               ggtheme = ggplot2::theme_classic(base_size = 14),
+               bf.message = FALSE,
+               proportion.test = FALSE,
+               results.subtitle = TRUE,
+               show.legend = FALSE,
+               legend.title = "",
+               centrality.point.args = list(size = 3, color = "black")
+               
+) + ggplot2::scale_color_grey(start = 0, end = 0.5)
+
+DRB3_IBM <- IBM_data %>%
+  filter(DRB1_1 == "DRB1*03:01:01" | DRB1_2 == "DRB1*03:01:01")
+
+DRB3_IBM$group = "Carrier"
+
+nonDRB3_IBM <- subset(IBM_data, !(ID %in% DRB3_IBM$ID))
+
+nonDRB3_IBM$group = "Non-carrier"
+
+DRB3_df <- rbind(DRB3_IBM, nonDRB3_IBM)
+
+x4 <- ggbetweenstats(DRB3_df, y = age.at.onset, x = group, 
+               xlab = "", 
+               ylab = "Age at onset (years)",
+               title = "DRB1*03:01:01",
+               ggtheme = ggplot2::theme_classic(base_size = 14),
+               bf.message = FALSE,
+               proportion.test = FALSE,
+               results.subtitle = TRUE,
+               show.legend = FALSE,
+               legend.title = "",
+               centrality.point.args = list(size = 3, color = "black")
+               
+) + ggplot2::scale_color_grey(start = 0, end = 0.5)
+
+
+library(gridExtra)
+
+combined_image <- grid.arrange(x, x2, x3, x4, nrow = 2)
+
+ggsave("age at onset.jpeg", combined_image, height = 6, width = 8)
+
+```
+
